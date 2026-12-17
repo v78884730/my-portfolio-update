@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio | Personal Website</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #080b16;
+    color: #fff;
+
+
+html {
+    scroll-padding-top: 85px;
+}
+
+header {
+    width: 100%;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(8,11,22,0.95);
+    position: fixed;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #20263b;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #00e5ff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #00e5ff;
+}
+
+section {
+    padding: 100px 10%;
+}
+
+.home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.home-content {
+    max-width: 600px;
+}
+
+.home-content h3 {
+    font-size: 23px;
+    font-weight: 400;
+    color: #00e5ff;
+}
+
+.home-content h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.home-content h2 {
+    font-size: 28px;
+    color: #00e5ff;
+}
+
+.home-content p {
+    color: #aab1c5;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 30px;
+    background: #00e5ff;
+    color: #080b16;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 30px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px #00e5ff;
+}
+
+.profile {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #00e5ff;
+    box-shadow: 0 0 45px #00e5ff55;
+}
+
+.heading {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 50px;
+}
+
+.heading span {
+    color: #00e5ff;
+}
+
+.about {
+    background: #0e1323;
+    text-align: center;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    color: #b4bdd0;
+    line-height: 2;
+}
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+    gap: 20px;
+}
+
+.skill {
+    background: #111a30;
+    border: 1px solid #25334e;
+    padding: 30px 15px;
+    text-align: center;
+    border-radius: 15px;
+    transition: .3s;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.skill:hover {
+    border-color: #00e5ff;
+    transform: translateY(-8px);
+    box-shadow: 0 0 20px #00e5ff33;
+}
+
+.projects {
+    background: #0e1323;
+}
+
+.project-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+    gap: 25px;
+}
+
+.project-card {
+    background: #111a30;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #26334d;
+    transition: .3s;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: #00e5ff;
+}
+
+.project-card h3 {
+    color: #00e5ff;
+    margin-bottom: 15px;
+}
+
+.project-card p {
+    color: #aab1c5;
+    line-height: 1.7;
+}
+
+.education-card {
+    max-width: 650px;
+    margin: auto;
+    background: #111a30;
+    padding: 30px;
+    border-left: 4px solid #00e5ff;
+    border-radius: 10px;
+}
+
+.education-card h3 {
+    color: #00e5ff;
+}
+
+.education-card p {
+    color: #b4bdd0;
+    margin-top: 10px;
+}
+
+.contact {
+    text-align: center;
+}
+
+.contact p {
+    color: #b4bdd0;
+    margin-bottom: 25px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #0e1323;
+    color: #aab1c5;
+}
+
+@media(max-width: 768px) {
+    header {
+        padding: 18px 5%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+        font-size: 12px;
+    }
+
+    .home {
+        flex-direction: column-reverse;
+        text-align: center;
+        justify-content: center;
+        padding-top: 150px;
+    }
+
+    .profile {
+        width: 220px;
+        height: 220px;
+    }
+
+    section {
+        padding: 80px 6%;
+    }
+
+    .heading {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MyPortfolio.</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME SECTION -->
+<section class="home" id="home">
+
+    <div class="home-content">
+        <h3>Hello, I'm</h3>
+        <h1>I'am VASANTH</h1>
+        <h2>Web Developer</h2>
+
+        <p>
+            I'm a passionate developer who loves creating
+            beautiful websites and digital experiences.
+            Welcome to my personal portfolio!
+        </p>
+
+        <a href="#contact" class="btn">Contact Me</a>
+    </div>
+
+    <img
+        class="profile"
+        src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500"
+        alt="Profile Photo"
+    >
+
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about" id="about">
+
+    <h2 class="heading">About <span>Me</span></h2>
+
+    <p>
+        Hello! I'm Your Name. I'm interested in web development,
+        programming and technology. I enjoy learning new skills
+        and creating creative projects. My goal is to become a
+        successful developer and build amazing digital products.
+    </p>
+
+</section>
+
+<!-- SKILLS SECTION -->
+<section id="skills">
+
+    <h2 class="heading">My <span>Skills</span></h2>
+
+    <div class="skills-container">
+
+        <div class="skill">HTML5</div>
+        <div class="skill">CSS3</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">Python</div>
+        <div class="skill">Java</div>
+        <div class="skill">SQL</div>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS SECTION -->
+<section class="projects" id="projects">
+
+    <h2 class="heading">My <span>Projects</span></h2>
+
+    <div class="project-container">
+
+        <div class="project-card">
+            <h3>Personal Portfolio</h3>
+            <p>
+                A modern and responsive personal portfolio
+                website designed using HTML, CSS and JavaScript.
+            </p>
+        </div>
+
+        <div class="project-card">
+            <h3>Calculator App</h3>
+            <p>
+                A simple calculator application with a clean
+                interface and interactive functions.
+            </p>
+        </div>
+
+        <div class="project-card">
+            <h3>Student Management</h3>
+            <p>
+                A student management project to organize
+                student information and academic records.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EDUCATION SECTION -->
+<section id="education">
+
+    <h2 class="heading">My <span>Education</span></h2>
+
+    <div class="education-card">
+        <h3>Your Degree / Course</h3>
+        <p>Your College Name</p>
+        <p>Year: 2024 - 2027</p>
+        <p>Department: Computer Science</p>
+    </div>
+
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact" id="contact">
+
+    <h2 class="heading">Contact <span>Me</span></h2>
+
+    <p>Have a project or opportunity? Let's connect!</p>
+
+    <a href="mailto:yourmail@gmail.com" class="btn">
+        Send Me an Email
+    </a>
+
+</section>
+
+<footer>
+    <p>© 2026 Your Name | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
